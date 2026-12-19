@@ -97,7 +97,7 @@
     i_sec: {
       title: "Vínculo q–Inversión Sectorial (i_{1t} vs i_{2t})",
       derivation: "Arbitraje intersectorial sujeto a costos de ajuste específicos y retardos distintos (Sec. 4.2.1.2).",
-      eq: "E_t[(R^k_{1,t+1} - R^k_{2,t+1}) \beta C_t / C_{t+1}] = 0",
+      eq: "E_t{ q_{i,t+j_i} − φ(i_{i,t+j_i} − k_{i,t+j_i}) } = 0",
       params: [
         ["j_1 = 2", "Retardo de dos trimestres para firmas grandes con mejor acceso al crédito."],
         ["j_2 = 1", "Retardo de un trimestre para firmas restringidas; mayor volatilidad."]
