@@ -71,7 +71,7 @@
     n: {
       title: "Patrimonio Neto Empresarial (n_{t+1})",
       derivation: "Evolución de la riqueza acumulada de los emprendedores sobrevivientes (ec. 4.24).",
-      eq: "n_{t+1} = (γ·R·K / N)(r^k_t − r_t) + r_t + n_t + φ^n_t",
+      eq: "n_{t+1} = (γ·R^k·K / N)(r^k_t − r_t) + r_t + n_t + φ^n_t",
       params: [
         ["γ", "Probabilidad trimestral de supervivencia empresarial (0.9728)."],
         ["K/N", "Multiplica el impacto de sorpresas en el retorno del capital sobre el patrimonio."]
@@ -79,7 +79,7 @@
     },
     q: {
       title: "Precio del Capital (q_t)",
-      derivation: "Condición de equilibrio en el mercado de activos y costos de ajuste marginales (ec. 4.18 y 4.19).",
+      derivation: "Condición de equilibrio en el mercado de activos y costos de ajuste marginales (ec. 4.19).",
       eq: "q_t = φ · (i_t − k_t)",
       params: [
         ["φ", "Curvatura del costo de ajuste. Con φ > 0 los aumentos en inversión elevan q_t y n_{t+1}."]
@@ -95,9 +95,9 @@
       ]
     },
     i_sec: {
-      title: "Inversión Sectorial (i_{1t} vs i_{2t})",
+      title: "Vínculo q–Inversión Sectorial (i_{1t} vs i_{2t})",
       derivation: "Arbitraje intersectorial sujeto a costos de ajuste específicos y retardos distintos (Sec. 4.2.1.2).",
-      eq: "E_t{ q_{i,t+j_i} − φ(i_{i,t+j_i} − k_{i,t+j_i}) } = 0",
+      eq: "E_t[(R^k_{1,t+1} - R^k_{2,t+1}) \beta C_t / C_{t+1}] = 0",
       params: [
         ["j_1 = 2", "Retardo de dos trimestres para firmas grandes con mejor acceso al crédito."],
         ["j_2 = 1", "Retardo de un trimestre para firmas restringidas; mayor volatilidad."]
@@ -150,6 +150,13 @@
 
   function zeroSample() {
     return { y: 0, i: 0, rn: 0, spread: 0, n: 0, q: 0, y1: 0, y2: 0, i1: 0, i2: 0 };
+  }
+
+  function renderLatex(tex) {
+    if (window.katex) {
+      return window.katex.renderToString(tex, { throwOnError: false, displayMode: true });
+    }
+    return tex;
   }
 
   // Referencias DOM
@@ -385,7 +392,7 @@
       .join("");
     expBody.innerHTML = `
       <p>${doc.derivation}</p>
-      <div class="eq-box">${doc.eq}</div>
+      <div class="eq-box">${renderLatex(doc.eq)}</div>
       <div class="param-glossary">${glossary}</div>
     `;
   }
@@ -410,7 +417,7 @@
     expBody.innerHTML = `
       <p>Transmisión paso a paso del último shock pulsado hacia la variable seleccionada:</p>
       <div class="chain-box">${chainHTML}</div>
-      <div class="eq-box">${doc.eq}</div>
+      <div class="eq-box">${renderLatex(doc.eq)}</div>
     `;
   }
 
@@ -420,7 +427,7 @@
     expBody.innerHTML = `
       <div class="alert-box">
         <strong>Raíz fuera del círculo unitario (|λ| ≈ ${stab.eigenApprox})</strong><br />
-        ${stab.reason}
+        ${stab.metric}
       </div>
       <p>Las gráficas se saturan de forma controlada para evitar errores numéricos (NaN). Reduce <strong>K/N</strong> o <strong>ν</strong>, o incrementa <strong>ς</strong> para regresar a la zona de equilibrio único de Blanchard-Kahn.</p>
     `;
