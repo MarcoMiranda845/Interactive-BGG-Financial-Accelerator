@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BGG (1999) — Financial Accelerator DSGE Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- VISTA 1: PORTADA -->
+  <section id="landing-view" class="view active">
+    <div class="landing-card">
+      <div class="landing-kicker">Handbook of Macroeconomics &middot; Vol. 1C, Ch. 21 (1999)</div>
+      <h1 class="landing-title">
+        Bernanke, B. S., Gertler, M., &amp; Gilchrist, S.<br />
+        <span>The Financial Accelerator</span>
+      </h1>
+      <p class="landing-sub">
+        Simulador interactivo en tiempo continuo del modelo DSGE log-linealizado con fricciones crediticias,
+        retardos en la inversi&oacute;n y firmas heterog&eacute;neas.
+      </p>
+
+      <div class="landing-meta">
+        <p class="author">Implementaci&oacute;n interactiva por <strong>Marco Andr&eacute; Miranda Condori</strong></p>
+        <div class="author-links">
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="sep">/</span>
+          <a href="https://github.com/MarcoMiranda845/Interactive-BGG-Financial-Accelerator" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn-primary">Empezar</button>
+    </div>
+  </section>
+
+  <!-- VISTA 2: LABORATORIO INTERACTIVO -->
+  <section id="lab-view" class="view">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-mark">BGG (1999)</span>
+        <div class="model-tabs" role="tablist" aria-label="Variantes del modelo">
+          <button class="tab-btn active" data-model="baseline">Normal</button>
+          <button class="tab-btn" data-model="delay">Investment Delay</button>
+          <button class="tab-btn" data-model="heterogeneous">Heterogeneous Firms</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span id="status-badge" class="status-badge stable">Equilibrio &uacute;nico (BK)</span>
+        <button id="btn-reset-all" class="btn-ghost" title="Reiniciar series y par&aacute;metros">Reiniciar</button>
+        <button id="btn-back" class="btn-ghost">Portada</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- COLUMNA IZQUIERDA: SHOCKS Y PARÁMETROS -->
+      <aside class="sidebar">
+        <div class="panel-block">
+          <div class="panel-header">
+            <h2>Shocks Ex&oacute;genos</h2>
+            <span class="panel-hint">Pulsa en vivo</span>
+          </div>
+          <div id="shocks-container" class="shocks-list"></div>
+        </div>
+
+        <div class="panel-block parameters-block">
+          <div class="panel-header">
+            <h2>Par&aacute;metros</h2>
+            <button id="btn-reset-params" class="link-btn">Valores paper</button>
+          </div>
+          <div id="params-container" class="params-list"></div>
+        </div>
+      </aside>
+
+      <!-- COLUMNA CENTRAL: 6 GRÁFICOS FLUIDOS -->
+      <section class="charts-section">
+        <div id="charts-grid" class="charts-grid"></div>
+        <div class="charts-footer">
+          <span>Escala temporal: 1 segundo = 1 trimestre (fluido, 60 fps). Haz clic en cualquier gr&aacute;fico para inspeccionar su ecuaci&oacute;n.</span>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA: PANEL DE TEXTO / ESTÁTICA COMPARATIVA -->
+      <aside class="explanation-panel">
+        <div class="exp-header">
+          <span id="exp-mode-tag" class="exp-tag">Referencia del modelo</span>
+          <h2 id="exp-title">Bernanke, Gertler &amp; Gilchrist (1999)</h2>
+        </div>
+        <div id="exp-body" class="exp-body"></div>
+      </aside>
+    </main>
+  </section>
+
+  <script src="solver.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
