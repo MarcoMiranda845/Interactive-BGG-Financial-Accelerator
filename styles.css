@@ -226,6 +226,17 @@ body {
   background: rgba(62, 168, 127, 0.12);
 }
 
+.status-badge {
+  cursor: pointer;
+  background: none;
+}
+
+.status-badge.warn {
+  color: #f0c36a;
+  border-color: rgba(224, 190, 82, 0.6);
+  background: rgba(224, 190, 82, 0.12);
+}
+
 .status-badge.unstable {
   color: #ff9c99;
   border-color: rgba(217, 83, 79, 0.65);
@@ -251,7 +262,7 @@ body {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 270px 1fr 315px;
+  grid-template-columns: 270px 1fr 350px;
   gap: 0.75rem;
   padding: 0.75rem;
 }
@@ -424,7 +435,7 @@ body {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   gap: 0.65rem;
 }
@@ -612,3 +623,168 @@ body {
     height: 210px;
   }
 }
+/* ---------- AJUSTES v2: panel cuantitativo ---------- */
+.btn-ghost.toggle.active {
+  color: #081022;
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+
+.param-val.bad,
+.param-note.bad {
+  color: #ff9c99;
+}
+
+.param-note {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-dim);
+}
+
+.muted-note {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.sub-h {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 0.2rem;
+}
+
+.sub-h .unit {
+  font-family: var(--font-mono);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.formula-line {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--gold-soft);
+}
+
+.mtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  margin-top: 0.25rem;
+}
+
+.mtable th {
+  text-align: right;
+  font-weight: 500;
+  color: var(--text-dim);
+  padding: 0.18rem 0.3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mtable th:first-child,
+.mtable td:first-child {
+  text-align: left;
+  color: var(--text-muted);
+}
+
+.mtable td {
+  text-align: right;
+  padding: 0.16rem 0.3rem;
+  color: var(--text-main);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.mtable tr.total td {
+  border-top: 1px solid rgba(201, 162, 39, 0.45);
+  font-weight: 600;
+}
+
+.pos { color: #6ee0b3 !important; }
+.neg { color: #ff9c99 !important; }
+.flat { color: var(--text-muted) !important; }
+
+.chain-step.pos { border-left: 2px solid #3ea87f; }
+.chain-step.neg { border-left: 2px solid #d9534f; }
+.chain-step.flat { border-left: 2px solid rgba(255, 255, 255, 0.15); }
+
+.chg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.chg {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 0.12rem 0.35rem;
+  color: var(--text-main);
+}
+
+.sens-row {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.sens-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+}
+
+.sens-bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.sens-bar i.up { background: #3ea87f; }
+.sens-bar i.down { background: #d9534f; }
+
+.ok-box {
+  background: rgba(62, 168, 127, 0.12);
+  border: 1px solid rgba(62, 168, 127, 0.5);
+  padding: 0.7rem 0.8rem;
+  color: #a9ecd0;
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+.eq-details summary {
+  cursor: pointer;
+  font-size: 0.72rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+}
+
+.eq-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (max-width: 1500px) {
+  .charts-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: minmax(150px, 1fr);
+    overflow-y: auto;
+  }
+}
+
+.var { text-transform: none !important; letter-spacing: 0; font-family: var(--font-mono); }
+.chain-step .dir { color: var(--gold); display: inline-block; min-width: 0.9em; }
+.chain-step { border-left: 2px solid rgba(201, 162, 39, 0.35); }
