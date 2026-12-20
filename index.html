@@ -54,7 +54,8 @@
       </div>
 
       <div class="topbar-right">
-        <span id="status-badge" class="status-badge stable">Equilibrio &uacute;nico (BK)</span>
+        <button id="btn-nofa" class="btn-ghost toggle" title="Superpone en cada gr&aacute;fico la respuesta SIN acelerador financiero (&nu; = 0), como las l&iacute;neas punteadas del paper">Comparar sin acelerador</button>
+        <button id="status-badge" class="status-badge stable" type="button">Calculando&hellip;</button>
         <button id="btn-reset-all" class="btn-ghost" title="Reiniciar series y par&aacute;metros">Reiniciar</button>
         <button id="btn-back" class="btn-ghost">Portada</button>
       </div>
@@ -80,11 +81,11 @@
         </div>
       </aside>
 
-      <!-- COLUMNA CENTRAL: 6 GRÁFICOS FLUIDOS -->
+      <!-- COLUMNA CENTRAL: 9 GRÁFICOS FLUIDOS -->
       <section class="charts-section">
         <div id="charts-grid" class="charts-grid"></div>
         <div class="charts-footer">
-          <span>Escala temporal: 1 segundo = 1 trimestre (fluido, 60 fps). Haz clic en cualquier gr&aacute;fico para inspeccionar su ecuaci&oacute;n.</span>
+          <span>1 segundo = 1 trimestre. Las curvas son las respuestas al impulso exactas del modelo (los shocks se superponen) y se recalculan al mover un par&aacute;metro. Haz clic en un gr&aacute;fico para ver su estática comparativa cuantitativa.</span>
         </div>
       </section>
 
