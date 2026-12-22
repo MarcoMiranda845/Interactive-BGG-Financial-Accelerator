@@ -1,36 +1,17 @@
-/**
- * BGG (1999) — Motor dinámico exacto.
- *
- * Resuelve el modelo log-linealizado del Handbook (ecs. 4.14-4.27) SIN coeficientes
- * inventados: el sistema completo (todas las fechas t = 0..T) se apila como un problema
- * de valores en la frontera lineal, con previsión perfecta tras el shock inicial y la
- * condición terminal "las variables dejan de moverse" (necesario para el shock tecnológico
- * permanente, rho_a = 1). Como el modelo es lineal, una sola factorización LU da la
- * respuesta al impulso (IRF) de cada shock y cualquier secuencia de shocks es superposición.
- *
- * Modelos:
- *   baseline       Sec. 4.2          ec. (4.19): q_t = phi (i_t - k_t)
- *   delay          Sec. 4.2.1.1      i_0 predeterminada; E_t{q_{t+1} - phi(i_{t+1}-k_{t+1})}=0
- *   heterogeneous  Sec. 4.2.1.2      2 sectores (CES), j1 = 2, j2 = 1, phi = 0.10
- *
- * Determinación (Blanchard-Kahn): se cuentan las raíces de det P(lambda) dentro del
- * círculo unitario con el principio del argumento y se comparan con las condiciones
- * iniciales del sistema.
- */
+
 const BGGSolver = (() => {
   // ---------------------------------------------------------------- calibración
-  // Valores del paper (Sec. 5.1) salvo los marcados "supuesto".
   const FIXED = {
     alpha: 0.35,        // participación del capital
-    labShare: 0.64,     // participación del trabajo de los hogares (1-a)(1-Omega) = 0.64
+    labShare: 0.64,     // participación del trabajo de los hogares
     eta: 3.0,           // elasticidad oferta de trabajo
-    gamma: 0.9728,      // supervivencia empresarial (1 - 0.0272)
+    gamma: 0.9728,      // supervivencia empresarial
     gY: 0.20,           // G/Y
     spreadSS: 0.005,    // R^k - R = 200 pb anuales = 0.5% trimestral
     markup: 1.10,       // X: supuesto (el paper no lo reporta); afecta solo K/Y, I/Y
     ceY: 0.01,          // C^e/Y: supuesto (el paper solo dice "bajo peso")
-    a: 0.5125,          // peso CES del sector 1 (Sec. 5.2.3)
-    rhoCES: 0.9,        // exponente CES (Sec. 5.2.3)
+    a: 0.5125,          // peso CES del sector 1 
+    rhoCES: 0.9,        // exponente CES
     // contrato CSV (Ap. A, sigma^2 = 0.28, mu = 0.12): elasticidades relativas por sector
     nuRel: [0.70, 1.19],   // nu_i / nu  (premio 1% y 3% anual)
     knRel: [0.953, 1.038], // (K/N)_i / (K/N)
@@ -60,7 +41,7 @@ const BGGSolver = (() => {
     { key: "beta", sym: "β", label: "Descuento", min: 0.94, max: 0.998, step: 0.002 }
   ];
 
-  // 25 pb anuales = 0.0625 pp trimestrales (el modelo es trimestral). "+" = alza de tasa.
+
   const SHOCK_DEFS = [
     { id: "rn", name: "Política Monetaria", sym: "ε_rn (±25 pb anual)", step: 0.0625, unit: "pp trim." },
     { id: "a", name: "Tecnología (TFP)", sym: "ε_a (±1.0%)", step: 1.0, unit: "%" },
@@ -68,7 +49,7 @@ const BGGSolver = (() => {
     { id: "n", name: "Riqueza / Balance", sym: "ε_n (±1.0%)", step: 1.0, unit: "%" }
   ];
 
-  const T_DEFAULT = 480; // horizonte del problema apilado (trimestres): raíces cercanas a 1 exigen horizonte largo
+  const T_DEFAULT = 480; 
 
   // ---------------------------------------------------------------- estado estacionario
   function steady(p) {
@@ -86,9 +67,8 @@ const BGGSolver = (() => {
     return { R, Rk, eps, KY, IY, CeY, GY, CY, kappa, Gam, lab: F.labShare, alpha: F.alpha, eta: F.eta };
   }
 
-  // ---------------------------------------------------------------- álgebra lineal
-  // LU con pivoteo parcial para matrices de banda (kl subdiagonales, ku superdiagonales).
-  // Almacenamiento por filas: fila r guarda columnas [r-kl, r+ku+kl] en W = 2kl+ku+1 celdas.
+  // ----------------------------------------------------------------
+
   function bandCreate(N, kl, ku) {
     const W = 2 * kl + ku + 1;
     return { N, kl, ku, W, d: new Float64Array(N * W) };
@@ -157,7 +137,6 @@ const BGGSolver = (() => {
     return x;
   }
 
-  // det complejo por eliminación gaussiana (matrices pequeñas n x n)
   function cdet(n, re, im) {
     let dr = 1, di = 0;
     for (let c = 0; c < n; c++) {
@@ -193,8 +172,6 @@ const BGGSolver = (() => {
   }
 
   // ---------------------------------------------------------------- definición de modelos
-  // Cada modelo expone: n (variables por fecha), names, resid(U, exo, T) y outputs(U, exo, T).
-  // exo = { a, g, rn, n }: trayectorias exógenas (Float64Array T+1; fuera de rango: 0 antes, último valor después).
 
   function makeAccessors(n, T) {
     return {
@@ -359,7 +336,7 @@ const BGGSolver = (() => {
   }
 
   // ---------------------------------------------------------------- IRFs
-  const LAGS = 2; // las ecuaciones de la fecha t usan u_{t-2} .. u_{t+2}
+  const LAGS = 2; 
 
   function zeroExo(T) {
     return { a: new Float64Array(T + 1), g: new Float64Array(T + 1), rn: new Float64Array(T + 1), n: new Float64Array(T + 1) };
@@ -401,7 +378,6 @@ const BGGSolver = (() => {
     return B;
   }
 
-  // Bloques M_j (j = -2..2) de una fecha interior: P(lambda) = sum M_j lambda^(j+2)
   function blocksAt(model, tm) {
     const { n, residAt, T } = model;
     const N = (T + 1) * n;
@@ -452,7 +428,6 @@ const BGGSolver = (() => {
   }
 
   // ---------------------------------------------------------------- determinación (Blanchard-Kahn)
-  // Cuenta ceros de det P(lambda) dentro de un círculo de radio rad (principio del argumento).
   function windingInside(blocks, n, rad, reverse, samples) {
     let prev = null, wind = 0, minAbs = Infinity;
     for (let k = 0; k <= samples; k++) {
@@ -480,11 +455,11 @@ const BGGSolver = (() => {
     return Math.round(wind / (2 * Math.PI));
   }
 
-  // U = # raíces finitas, no nulas, con |lambda| > 1;  S = # con 0 < |lambda| < 1.
+  
   function rootCounts(model) {
     const { blocks, n } = blocksAt(model, Math.floor(model.T / 2));
     const SAMPLES = 1800, EPS = 1e-3, TOL = 1e-4;
-    // Una raíz exactamente en 1 (p. ej. el patrimonio con nu = 0, que sigue un paseo aleatorio) es inocua: no se cuenta como inestable.
+
     const unitRev = windingInside(blocks, n, 1 / (1 + TOL), true, SAMPLES); // raíces de P_rev dentro: |lambda|>1+TOL o lambda=inf
     const tinyRev = windingInside(blocks, n, EPS, true, SAMPLES);   // solo lambda=inf
     const unit = windingInside(blocks, n, 1 + TOL, false, SAMPLES);
@@ -518,9 +493,7 @@ const BGGSolver = (() => {
   }
 
   // ---------------------------------------------------------------- API
-  // Primero se diagnostica la determinación (con un horizonte corto, solo hacen falta los bloques de la
-  // ecuación en diferencias). Si hay solución única se resuelve con horizonte largo; si no, la solución
-  // del problema de horizonte finito es solo una de infinitas (o ninguna acotada) y se marca como tal.
+
   function solve(p, modelType, opts = {}) {
     const { T = T_DEFAULT, determinacy = true, convergence = true } = opts;
     const small = { model: buildModel(p, modelType, 24), singular: false };
